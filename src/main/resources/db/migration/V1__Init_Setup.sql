@@ -4,6 +4,13 @@ CREATE DATABASE IF NOT EXISTS `Kanban`
 
 USE Kanban;
 
+CREATE TABLE IF NOT EXISTS `member` (
+    `id` uuid NOT NULL,
+    `username` varchar(100) NOT NULL,
+    `password` varchar(100) NOT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `username_UNIQUE` (`username`)
+);
 
 CREATE TABLE IF NOT EXISTS `workspace` (
     `id` uuid NOT NULL,
@@ -13,14 +20,6 @@ CREATE TABLE IF NOT EXISTS `workspace` (
     PRIMARY KEY (`id`),
     KEY `workspace_member_FK` (`owner_id`),
     CONSTRAINT `workspace_member_FK` FOREIGN KEY (`owner_id`) REFERENCES `member` (`id`) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS `member` (
-    `id` uuid NOT NULL,
-    `username` varchar(100) NOT NULL,
-    `password` varchar(100) NOT NULL,
-    PRIMARY KEY (`id`),
-    UNIQUE KEY `username_UNIQUE` (`username`)
 );
 
 CREATE TABLE IF NOT EXISTS `workspace_members` (
