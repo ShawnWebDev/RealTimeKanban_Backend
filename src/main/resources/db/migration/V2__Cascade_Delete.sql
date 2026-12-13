@@ -37,9 +37,7 @@ CREATE TABLE `board` (
     `workspace_id` uuid NOT NULL,
     `title` varchar(255) NOT NULL,
     `description` text NOT NULL,
-    `version` int(11) NOT NULL,
     `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-    `updated_at` datetime DEFAULT NULL,
     PRIMARY KEY (`id`),
     KEY `board_workspace_FK` (`workspace_id`),
     CONSTRAINT `board_workspace_FK` FOREIGN KEY (`workspace_id`) REFERENCES `workspace` (`id`) ON DELETE CASCADE
@@ -49,7 +47,7 @@ CREATE TABLE `column` (
     `id` bigint(20) NOT NULL AUTO_INCREMENT,
     `board_id` uuid NOT NULL,
     `title` varchar(255) NOT NULL,
-    `version` int(11) NOT NULL,
+    `created_at` datetime NOT NULL DEFAULT current_timestamp(),
     PRIMARY KEY (`id`),
     KEY `column_board_FK` (`board_id`),
     CONSTRAINT `column_board_FK` FOREIGN KEY (`board_id`) REFERENCES `board` (`id`) ON DELETE CASCADE
